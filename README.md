@@ -1,0 +1,9 @@
+
+# [Advent Of Code 2026](https://adventofcode.com/2026) in [YASCL](https://github.com/S1monr3dst0ne07/yascl)
+
+Publicly displaying my embarrassming lack of algorithms knowledge... oh, and solving some of AOC 2026.
+People say it's a rite of passage to do AOC in your own programming language, so here i am.
+
+### Log book
+- `01/12/2026` I predict i won't make it past day 5
+
