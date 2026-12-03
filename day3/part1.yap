@@ -16,46 +16,41 @@ fn main()
 	put lines = input_lines_str_dyn("day3/input.txt");
 	put total = 0;
 
-	put x = 0;
-	lab loop_x;
-		jump done_x ~ x == Dyn::Size(lines);
+	put size  = Dyn::Size(lines);
+	put size2 = size * size;
 
-		put y = 0;
-		lab loop_y;
-			jump done_y ~ y == Dyn::Size(lines);
+	put i = 0;
+	lab loop;
+		put x = i % size;
+		put y = i / size;
 
-			put pos0 = (Dyn::Ptr(lines).y).x;
-			jump done_z ~ pos0 != '#';
+		put pos0 = (Dyn::Ptr(lines).y).x;
+		jump skip ~ pos0 != '#';
 
-			put z = 0;
-			put z_limit = min(x, y);
-			lab loop_z;
-				jump done_z ~ z == z_limit;
+		put z = 0;
+		put limit = min(x, y);
+		jump skip ~ limit == 0;
 
-				put xp = x - (z + 1);
-				put yp = y - (z + 1);
+		lab inner;
+			put xp = x - (z + 1);
+			put yp = y - (z + 1);
 
-				put pos1 = (Dyn::Ptr(lines).y ).xp;
-				put pos2 = (Dyn::Ptr(lines).yp).x ;
-				put pos3 = (Dyn::Ptr(lines).yp).xp;
+			put pos1 = (Dyn::Ptr(lines).y ).xp;
+			put pos2 = (Dyn::Ptr(lines).yp).x ;
+			put pos3 = (Dyn::Ptr(lines).yp).xp;
 
-				put total = total + (
-					(pos1 == '#') &
-					(pos2 == '#') &
-					(pos3 == '#')
-				);
+			put total = total + (
+				(pos1 == '#') &
+				(pos2 == '#') &
+				(pos3 == '#')
+			);
 
-				put z = z + 1;
-				jump loop_z;
-			lab done_z;
+			put z = z + 1;
+		jump inner ~ z < limit;
 
-			put y = y + 1;
-			jump loop_y;
-		lab done_y;
-
-		put x = x + 1;
-		jump loop_x;
-	lab done_x;
+		lab skip;
+		put i = i + 1;
+	jump loop ~ i < size2;
 
 	print("%d\n", [total]);
 }
