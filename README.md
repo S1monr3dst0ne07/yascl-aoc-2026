@@ -8,4 +8,5 @@ People say it's a rite of passage to do AOC in your own programming language, so
 - `01/12/2026` I predict i won't make it past day 5
 - `02/12/2026` Part one was trivial. I over-engineered part two, but got though it without much trouble.
                (the part two solution is incomplete but it works for my input... not sure how long i'm gonna make it @w@)
+- `03/12/2026` Again, part one was trivial, but part two was not hard either. Some math required. But very nice solutions.
 
