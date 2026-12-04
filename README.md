@@ -3,6 +3,7 @@
 
 Publicly displaying my embarrassming lack of algorithms knowledge... oh, and solving some of AOC 2026.
 People say it's a rite of passage to do AOC in your own programming language, so here i am.
+(except i've already done this using baabnq, but a second time can't hurt)
 
 ### Log book
 - `01/12/2026` I predict i won't make it past day 5
