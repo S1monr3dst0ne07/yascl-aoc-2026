@@ -1,0 +1,66 @@
+
+use "lib/bool.yap"
+use "lib/str.yap"
+use "lib/dyn.yap"
+
+use "aoc.yap"
+
+fn do_module(line, size, n)
+{
+	static 256 ~ buffer;
+	Mem::Set(buffer, '?', 256);
+
+	put i = 0;
+	lab loop;
+		jump done ~ i == size;
+
+		put buff_index = i % n;
+		put buff_color = buffer.buff_index;
+		put line_color = line.i;
+		put i = i + 1;
+
+		// skip unknown colors
+		jump loop      ~  line_color == '?';
+
+		// collision occurs of color in buffer already set
+		jump collision ~ (buff_color != '?') & (line_color != buff_color);
+
+		put buffer.buff_index = line_color;
+		jump loop;
+	lab done;
+
+	return Bool::FALSE;
+lab collision;
+	return Bool::TRUE;
+}
+
+fn do_line(line)
+{
+	put size = Str::Len(line);
+	put n = 0;
+
+	lab loop;
+		put n = n + 1;
+	jump loop ~ do_module(line, size, n);
+
+	return n;
+}
+
+
+fn main()
+{
+	put lines = input_lines_str_dyn("day4/input.txt");
+	put total = 0;
+
+	put i = 0;
+	lab loop;
+		put line = Dyn::Ptr(lines).i;
+		put i = i + 1;
+
+		put total = total + do_line(line);
+	jump loop ~ i < Dyn::Size(lines);
+
+	print("%d\n", [total]);
+}
+
+
